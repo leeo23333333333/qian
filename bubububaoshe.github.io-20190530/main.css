@@ -1,0 +1,276 @@
+:root {
+  --page-background: #9a8e82;
+  --page-background2: #94897e;
+  --gamezone-background: rgba(114,90,64,0.7);
+  --board-background: rgba(114,90,64,0.6);
+  --banner-background: rgba(42, 25, 10,0.5);
+  --banner-background4: rgba(42, 25, 10,0.9375);
+  --final-background: #594733;
+  --text-color: #ccb08d;
+  --text-hl-color:#f9ebae;
+  --text-glow-color: #eadeaa;
+  --text-shadow-color: #281B11;
+  --text-warning-color: #DB4D3D;
+  --card-shadow-color: rgba(0,0,0,0.4);
+  --card-glow-color: #fceba4;
+  /*
+  --transition-sec
+  --card-width
+  --card-height
+  --main-width
+  --main-height
+  */
+}
+
+html,body {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+*, *:before, *:after {
+  box-sizing: inherit;
+  -webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+html .appcontainer, .appwrapper{
+  height: 100%;
+  width: 100%;
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .appcontainer {
+    margin-top: 5em;
+    position: relative;
+  }
+}
+#appcontainer.noselect {
+  -webkit-touch-callout: none; /* iOS Safari */
+    -webkit-user-select: none; /* Safari */
+     -khtml-user-select: none; /* Konqueror HTML */
+       -moz-user-select: none; /* Firefox */
+        -ms-user-select: none; /* Internet Explorer/Edge */
+            user-select: none; /* Non-prefixed version, currently
+                                  supported by Chrome and Opera */
+}
+.appwrapper{
+  background: url("https://quadpixels.github.io/img/background.jpg"),
+    repeating-linear-gradient(to top left, var(--page-background), var(--page-background) 5px, var(--page-background2) 5px, var(--page-background2) 10px),
+    var(--page-background);
+  background-size: cover;
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  font-family: Helvetica,'Hiragino Sans GB', 'Microsoft Yahei', '微软雅黑', Arial, sans-serif;
+  min-height: 100%;
+  text-align: center;
+}
+#main {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left:0;
+  right: 0;
+}
+#scoreboard, #specialboard, #gamezonecontainer {
+  position: relative;
+  float: left;
+  height: 100%;
+
+}
+#scoreboard, #specialboard {
+  background: var(--board-background);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+#scoreboard{
+  width: 17%;
+}
+#specialboard {
+  width: 17%;
+}
+#gamezonecontainer{
+  background-color: var(--gamezone-background);
+  width: 66%;
+}
+#gamezone {
+  height: 100%;
+}
+#score0, #score1{
+  margin: calc(var(--card-height)*0.2) 0 calc(var(--card-height)*0.1);
+  position: relative;
+  height: calc(var(--card-height)*0.45);
+  vertical-align: center;
+}
+#score1{
+  margin: calc(var(--card-height)*0.1) 0 calc(var(--card-height)*0.2);
+}
+#score0>div:first-child, #score1>div:first-child{
+  line-height: 100%;
+}
+#hand0container, #poolcontainer, #hand1container{
+  position: relative;
+}
+#hand0container {
+  height: 26.5%;
+}
+#poolcontainer {
+  height: 41%;
+}
+#hand1container {
+  height: 32.5%;
+}
+#hand0, #pool, #hand1{
+  position: absolute;
+  height: var(--card-height);
+  width: 94.5%;
+  left: 2.8%;
+  top: calc(50% - var(--card-height)*0.5);
+}
+#hand1{
+  top: calc(1% + var(--card-height)*0.386);
+}
+#repository{
+  position: absolute;
+  width: var(--card-width);
+  height: var(--card-height);
+  right: calc(2.8% + var(--card-width)/4);
+  top: calc(50% - var(--card-height)/2);
+}
+.cardstack{
+  position: relative;
+  width: var(--card-width);
+  height: var(--card-height);
+}
+.charcontainer{
+  width: var(--card-width);
+  height: var(--card-height);
+}
+.cardcontainer{
+  width: 100%;
+  height: 100%;
+  perspective: 1000px;
+}
+.card{
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  border-radius: 3%;
+}
+.cardfront, .cardback{
+  width: 100%;
+  height: 100%;
+  background-size: 100% 100%;
+  border-radius: 3%;
+  position: absolute;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 4px 4px 8px 0 rgba(0,0,0,0.4);
+  -webkit-box-shadow: 4px 4px 8px 0 rgba(0,0,0,0.4);
+}
+.cardfront{
+  transform: rotateY(180deg);
+  transition: background-image var(--transition-sec);
+}
+.cardback{
+  background-image: url("https://quadpixels.github.io/img/back.jpg");
+}
+.glow{
+  box-shadow: 0px 0px 0.6vw 0.4vw var(--card-glow-color);
+  -webkit-box-shadow: 0px 0px 0.6vw 0.4vw var(--card-glow-color);
+}
+.cardcontainer.pop{
+  transform: translate(0, calc(var(--card-height)*-0.4)) !important;
+  -webkit-transform: translate(0, calc(var(--card-height)*-0.4)) !important;
+}
+.bignotice{
+  font-size: calc(var(--card-height)*0.45);
+  font-family: georgia, "KaiTi";
+  font-weight: bold;
+  color: var(--text-hl-color);
+  text-shadow: calc(var(--card-width)*0.03) calc(var(--card-width)*0.03) calc(var(--card-width)*0.03) var(--text-shadow-color);
+  -webkit-text-shadow: calc(var(--card-width)*0.03) calc(var(--card-width)*0.03) calc(var(--card-width)*0.03) var(--text-shadow-color);
+}
+
+.avatarpreview {
+  width: 6vw;
+  height: 6vw;
+  background-size: 100% 100%;
+  margin-left: 1vw;
+}
+
+.avatarpreview_small {
+  width: 5vw;
+  height:5vw;
+  background-size: 100% 100%;
+  margin-left: 1vw;
+}
+
+#continuedialog, #restore_snapshot_dialog, #offensive_wait_msg {
+  position: absolute;
+  top: 50%;
+  width:100%;
+  z-index:100;
+  background-color:#281B11;
+  border:1px #7a614f solid;
+  transition: height 0.7s;
+  padding: 2vw;
+}
+
+.avatarsmallwrapper {
+  width:8vw; float:left; text-align: center; margin-left:1vw; margin-top: 1vw;
+  height: 10vw;
+}
+
+.backbutton {
+  position: absolute;
+  left: 20%; top: 0;
+  width: 5vw;
+  height: 5vw;
+  background-size: 100% 100%;
+  background-image: url('avatars/back.png');";
+}
+.multiplayerbutton {
+  background-color:#333322;
+  color: #FFF;
+  width:8vw;
+  height:4vw;
+  line-height:4vw;
+  margin-left:1vw;
+  float:left;
+}
+.continue_dialog_button {
+  float: left;
+  margin: 1vw;
+  width:10vw;
+  height:5vw;
+  line-height:5vw;
+  background-color:#566555;
+  color:#aa917f;
+}
+
+.configurator_popup_window {
+  position: absolute;
+	width: 100%; top: 15%;
+  height: 0;
+  color: #EEE;
+  text-align: center;
+  z-index:100;
+	transition: height 0.7s;
+  overflow: hidden;
+}
+
+/*test
+#hand0 .charcontainer:hover .card{
+  transform: rotateY(180deg);
+*/
+
+.notransition * {
+  -webkit-transition: none !important;
+  -moz-transition: none !important;
+  -o-transition: none !important;
+  -ms-transition: none !important;
+  transition: none !important;
+}
