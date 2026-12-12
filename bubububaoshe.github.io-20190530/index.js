@@ -14,7 +14,10 @@ if (hostname == "xps-9550") {
   allowed_origins = '*:*';
   console.log('Running on localhost; allowing all incoming connections.');
 }
-var io = require('socket.io')(http, { origins: allowed_origins });
+var io = require('socket.io')(http, {
+  origins: allowed_origins,
+  trustProxy: true  // 新增：让 Socket.IO 识别 Railway 的 HTTPS 代理 
+ });
 
 app.get('/', function(req, res){
 	res.sendFile(__dirname + "/index.html");
